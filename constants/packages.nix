@@ -246,6 +246,7 @@ in {
         handlr-regex # better xdg-open
         karatui # karakeep TUI
         ncspot # spotify TUI
+        ollama # local LLM
         pandoc # conversion util
         qmk # keyboard firmware
         typst # document editor

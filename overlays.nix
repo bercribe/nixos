@@ -18,6 +18,7 @@
       "makemkv"
       "netwatch"
       "nono"
+      "ollama"
       "pi-coding-agent"
       "pocket-tts"
       "snitch"
