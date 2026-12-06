@@ -18,7 +18,8 @@
       # Static ip addresses might be configured using the ip argument in kernel command line:
       # https://www.kernel.org/doc/Documentation/filesystems/nfs/nfsroot.txt
       enable = true;
-      udhcpc.enable = true;
+      # FIXME
+      # udhcpc.enable = true;
       ssh = {
         enable = true;
         # To prevent ssh clients from freaking out because a different host key is used,
@@ -32,16 +33,17 @@
         # public ssh key used for login
         authorizedKeys = config.users.users.mawz.openssh.authorizedKeys.keys;
       };
-      postCommands = ''
-        # Import boot pool
-        zpool import ${
-          if config.local ? disko.zpoolName
-          then config.local.disko.zpoolName
-          else "zpool"
-        }
-        # Add the load-key command to the .profile
-        echo "zfs load-key -a; killall zfs" >> /root/.profile
-      '';
+      # FIXME
+      #       postCommands = ''
+      #         # Import boot pool
+      #         zpool import ${
+      #           if config.local ? disko.zpoolName
+      #           then config.local.disko.zpoolName
+      #           else "zpool"
+      #         }
+      #         # Add the load-key command to the .profile
+      #         echo "zfs load-key -a; killall zfs" >> /root/.profile
+      #       '';
     };
   };
 }

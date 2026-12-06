@@ -57,7 +57,7 @@ in {
             inputs.microvm.nixosModules.microvm
             (microvmBase {
               inherit hostName inputs;
-              inherit (vm) ipAddress tapId mac workspace;
+              inherit (vm) ipAddress tapId mac workspace cid;
             })
           ];
         };

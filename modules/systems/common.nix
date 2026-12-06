@@ -108,10 +108,10 @@
   # To fix database error, run:
   # sudo -i
   # nix-channel --update
-  programs.command-not-found.enable = true;
+  programs.command-not-found.enable = false;
   # Alternate command-not-found functionality for flakes
   programs.nix-index = {
-    enable = false;
+    enable = true;
     enableZshIntegration = true;
   };
   programs.nix-index-database.comma.enable = true;

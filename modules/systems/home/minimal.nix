@@ -40,7 +40,10 @@ in {
     };
 
     # shell integrations
-    programs.fzf.enable = true;
+    programs.fzf = {
+      enable = true;
+      historyWidget.command = "";
+    };
     programs.zoxide.enable = true;
     programs.atuin = {
       enable = true;

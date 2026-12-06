@@ -29,7 +29,6 @@ in {
     wake-hd = config.local.constants.hosts.heavens-door.macs |> map (mac: "wol ${mac}") |> lib.concatStringsSep ";";
   };
 
-  nixpkgs.config = import ./nixpkgs-config.nix;
   xdg.configFile."nixpkgs/config.nix".source = ./nixpkgs-config.nix;
 
   # ssh config
@@ -97,7 +96,7 @@ in {
 
   programs.difftastic = {
     enable = true;
-    git.diffToolMode = true;
+    git.mode = "difftool";
   };
 
   programs.tmux.terminal = "foot";

@@ -131,100 +131,105 @@ in {
     programs.neovim = {
       enable = true;
       defaultEditor = true;
-      plugins = let
-        toLua = str: "lua << EOF\n${str}\nEOF\n";
-      in
-        with pkgs.vimPlugins; [
-          blink-cmp-git # completion source for issues/PRs/commits/mentions
-          fzf-lua # quick opener w/ fzf
-          nvim-dap # debugger
-          nvim-dap-view # debugger UI
-          nvim-lspconfig # language servers
-          nvim-web-devicons # icons, used by fzf-lua's file/git pickers
-          pkgs.errata.vimPlugins.pr-review # github PR review
-          typst-preview-nvim # live preview for typst
-          yazi-nvim # file picker
-          {
-            plugin = blink-cmp; # auto completion
-            config = toLua ''
-              require('blink.cmp').setup({
-                -- C-y to accept
-                -- C-space: Open menu or open docs if already open
-                -- C-n/C-p or Up/Down: Select next/previous item
-                -- C-e: Hide menu
-                -- C-k: Toggle signature help (if signature.enabled = true)
-                keymap = {
-                  preset = 'default',
-                  -- swap space and y
-                  ['<C-space>'] = { 'select_and_accept', 'fallback' },
-                  ['<C-y>'] = { 'show', 'show_documentation', 'hide_documentation' },
-                },
+      withRuby = false;
+      withPython3 = false;
+      plugins = with pkgs.vimPlugins; [
+        blink-cmp-git # completion source for issues/PRs/commits/mentions
+        fzf-lua # quick opener w/ fzf
+        nvim-dap # debugger
+        nvim-dap-view # debugger UI
+        nvim-lspconfig # language servers
+        nvim-web-devicons # icons, used by fzf-lua's file/git pickers
+        pkgs.errata.vimPlugins.pr-review # github PR review
+        typst-preview-nvim # live preview for typst
+        yazi-nvim # file picker
+        {
+          plugin = blink-cmp; # auto completion
+          type = "lua";
+          config = ''
+            require('blink.cmp').setup({
+              -- C-y to accept
+              -- C-space: Open menu or open docs if already open
+              -- C-n/C-p or Up/Down: Select next/previous item
+              -- C-e: Hide menu
+              -- C-k: Toggle signature help (if signature.enabled = true)
+              keymap = {
+                preset = 'default',
+                -- swap space and y
+                ['<C-space>'] = { 'select_and_accept', 'fallback' },
+                ['<C-y>'] = { 'show', 'show_documentation', 'hide_documentation' },
+              },
 
-                appearance = {
-                  nerd_font_variant = 'mono'
+              appearance = {
+                nerd_font_variant = 'mono'
+              },
+              completion = { documentation = { auto_show = false } },
+              sources = {
+                default = { 'lsp', 'path', 'snippets', 'buffer' },
+                per_filetype = {
+                  prreview = { 'git', inherit_defaults = true },
+                  gitcommit = { 'git', inherit_defaults = true },
+                  markdown = { 'git', inherit_defaults = true },
                 },
-                completion = { documentation = { auto_show = false } },
-                sources = {
-                  default = { 'lsp', 'path', 'snippets', 'buffer' },
-                  per_filetype = {
-                    prreview = { 'git', inherit_defaults = true },
-                    gitcommit = { 'git', inherit_defaults = true },
-                    markdown = { 'git', inherit_defaults = true },
-                  },
-                  providers = {
-                    git = {
-                      module = 'blink-cmp-git',
-                      name = 'Git',
-                    },
+                providers = {
+                  git = {
+                    module = 'blink-cmp-git',
+                    name = 'Git',
                   },
                 },
-                fuzzy = { implementation = "prefer_rust_with_warning" }
-              })
-            '';
-          }
-          {
-            plugin = devdocs-nvim; # devdocs.io lookup
-            config = toLua ''
-              require('devdocs').setup({
-                ensure_installed = {${lib.concatMapStringsSep ", " (l: "'${l}'") cfg.devdocsLanguages}},
-              })
-            '';
-          }
-          {
-            plugin = gitsigns-nvim; # buffer + git integration
-            config = toLua "require('gitsigns').setup({
+              },
+              fuzzy = { implementation = "prefer_rust_with_warning" }
+            })
+          '';
+        }
+        {
+          plugin = devdocs-nvim; # devdocs.io lookup
+          type = "lua";
+          config = ''
+            require('devdocs').setup({
+              ensure_installed = {${lib.concatMapStringsSep ", " (l: "'${l}'") cfg.devdocsLanguages}},
+            })
+          '';
+        }
+        {
+          plugin = gitsigns-nvim; # buffer + git integration
+          type = "lua";
+          config = "require('gitsigns').setup({
               numhl = true;
               word_diff = true;
             })";
-          }
-          {
-            plugin = nvim-origami; # folding
-            config = toLua ''
-              require("origami").setup({})
-            '';
-          }
-          {
-            plugin = nvim-treesitter; # syntax highlighting
-            config = toLua ''
-              require('nvim-treesitter.configs').setup({
-                highlight = {enable = true},
-                incremental_selection = {
-                  enable = true,
-                  keymaps = {
-                    node_incremental = "v",
-                    node_decremental = "V",
-                  },
+        }
+        {
+          plugin = nvim-origami; # folding
+          type = "lua";
+          config = ''
+            require("origami").setup({})
+          '';
+        }
+        {
+          plugin = nvim-treesitter; # syntax highlighting
+          type = "lua";
+          config = ''
+            require('nvim-treesitter.configs').setup({
+              highlight = {enable = true},
+              incremental_selection = {
+                enable = true,
+                keymaps = {
+                  node_incremental = "v",
+                  node_decremental = "V",
                 },
-              })
-            '';
-          }
-          {
-            plugin = oil-nvim; # file explorer
-            config = toLua "require('oil').setup()";
-          }
-          (nvim-treesitter.withPlugins (p: map (t: p."${t}") cfg.treesitterParsers))
-        ];
-      extraLuaConfig = let
+              },
+            })
+          '';
+        }
+        {
+          plugin = oil-nvim; # file explorer
+          type = "lua";
+          config = "require('oil').setup()";
+        }
+        (nvim-treesitter.withPlugins (p: map (t: p."${t}") cfg.treesitterParsers))
+      ];
+      initLua = let
         lspServers = with lib; concatStringsSep ", " (mapAttrsToList (name: _: "'${name}'") cfg.languageServers);
 
         filetypeAutocmds = with lib;

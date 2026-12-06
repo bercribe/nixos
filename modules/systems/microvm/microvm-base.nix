@@ -4,6 +4,7 @@
   tapId,
   mac,
   workspace,
+  cid,
   inputs,
 }: {
   config,
@@ -38,7 +39,7 @@ in {
   ];
   networking.hostName = hostName;
 
-  system.stateVersion = "25.11";
+  system.stateVersion = import ../../../version.nix;
 
   services.openssh.enable = true;
 
@@ -160,6 +161,8 @@ in {
         mac = mac;
       }
     ];
+
+    vsock.cid = cid;
 
     hypervisor = "cloud-hypervisor";
     vcpu = 8;

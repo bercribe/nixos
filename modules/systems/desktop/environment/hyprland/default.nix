@@ -20,7 +20,7 @@
       exec uwsm start hyprland-uwsm.desktop
     fi
   '';
-  programs.regreet = {
+  services.displayManager.regreet = {
     # breaks xdg-desktop-portal-gtk
     enable = false;
     # enable VT switching, use last-connected monitor only

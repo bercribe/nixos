@@ -152,6 +152,7 @@ in {
         difftastic # syntax aware diff
         exiftool # image metadata
         eza # better ls
+        fastfetch # system info
         ffmpeg # video utilities
         gh # github cli
         ghgrab # github downloader tui
@@ -169,7 +170,6 @@ in {
         mcat # CLI image / document viewer
         mosh # mobile shell
         mtr # ping + traceroute
-        neofetch # system info
         netwatch # network diagnostics TUI
         nh # nix helper
         nix-inspect # nix env tui explorer
@@ -199,6 +199,7 @@ in {
         anki # SRS app
         audacity # audio software
         beeper # universal chat
+        beeref # reference image viewer
         blender # 3D modeling
         bs-manager # mod manager for beat saber
         chromium # browser
@@ -228,10 +229,9 @@ in {
         obsidian # PKM tool
         pavucontrol # sound control
         pdfarranger # simple pdf editor
-        pureref # reference image viewer
         rapid-photo-downloader # SD card export
         thunar # file browser
-        wineWowPackages.waylandFull # windows game emulator
+        wineWow64Packages.waylandFull # windows game emulator
         wireshark # network analyzer
         xivlauncher # ffxiv
         zathura # pdf viewer

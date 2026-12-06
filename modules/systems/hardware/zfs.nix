@@ -1,4 +1,6 @@
 {pkgs, ...}: {
+  boot.zfs.forceImportRoot = false;
+
   local.services.postfix.enable = true;
   local.cron.disk-monitor.zfs = true;
 

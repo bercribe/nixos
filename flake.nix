@@ -7,7 +7,7 @@
       flake = false;
     };
 
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-25.11";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
     nixos-hardware.url = "github:nixos/nixos-hardware";
 
@@ -16,7 +16,7 @@
     disko.inputs.nixpkgs.follows = "nixpkgs";
     disko.url = "github:nix-community/disko";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
-    home-manager.url = "github:nix-community/home-manager/release-25.11";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
     microvm.inputs.nixpkgs.follows = "nixpkgs-unstable";
     microvm.url = "github:microvm-nix/microvm.nix";
     nix-index-database.inputs.nixpkgs.follows = "nixpkgs";
@@ -24,7 +24,7 @@
     sops-nix.inputs.nixpkgs.follows = "nixpkgs";
     sops-nix.url = "github:Mic92/sops-nix";
     stylix.inputs.nixpkgs.follows = "nixpkgs";
-    stylix.url = "github:danth/stylix/release-25.11";
+    stylix.url = "github:danth/stylix/release-26.11";
 
     # my packages
     errata = {
@@ -155,7 +155,7 @@
         // {
           hetzner-cloud = nixpkgs.lib.nixosSystem {
             inherit system;
-            specialArgs = {nixosVersion = "25.11";};
+            specialArgs = {nixosVersion = import ./version.nix;};
             modules = [
               disko.nixosModules.disko
               ./installers/hetzner/configuration.nix

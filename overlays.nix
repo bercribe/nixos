@@ -73,7 +73,7 @@
     });
 
     # prevent file browser from hijacking default FileChooser status
-    thunar = prev.xfce.thunar.overrideAttrs (prev: {
+    thunar = prev.thunar.overrideAttrs (prev: {
       postFixup = ''
         rm -r $out/share/dbus-1
       '';
@@ -81,6 +81,7 @@
 
     waybar = prev.waybar.override (prev: {
       withMediaPlayer = true;
+      runTests = false;
     });
   })
 ]

@@ -21,6 +21,6 @@
     directories = [workspace];
   };
 
-  home.stateVersion = "25.11";
+  home.stateVersion = import ../../../version.nix;
   programs.home-manager.enable = true;
 }
