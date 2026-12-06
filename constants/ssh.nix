@@ -33,7 +33,7 @@
             overrides = mkOption {
               type = attrs;
               default = {};
-              description = "A set of overrides corresponding to the type of programs.ssh.matchBlocks";
+              description = "A set of overrides corresponding to the type of programs.ssh.settings";
             };
             zfs = mkOption {
               type = bool;
@@ -88,7 +88,7 @@
 
     config = {
       echoes.overrides = {
-        localForwards = [
+        LocalForward = [
           {
             bind.port = 8080;
             host.address = "127.0.0.1";
@@ -98,17 +98,21 @@
       };
       heavens-door = {
         zfs = true;
-        overrides = {hostname = null;};
+        overrides = {HostName = null;};
       };
       judgement = {};
       lovers.overrides = {
-        user = "root";
-        extraOptions = {}; # use bash, not zsh
+        User = "root";
+        # use bash, not zsh
+        RemoteCommand = null;
+        RequestTTY = null;
       };
       moody-blues = {};
       mr-president.overrides = {
-        extraOptions = {}; # use bash, not zsh
-        setEnv = {
+        # use bash, not zsh
+        RemoteCommand = null;
+        RequestTTY = null;
+        SetEnv = {
           # check /usr/share/terminfo
           TERM = "xterm-color";
         };

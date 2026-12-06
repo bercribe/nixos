@@ -11,13 +11,11 @@ in {
   };
 
   config = lib.mkIf cfg.enable {
-    programs.ssh.matchBlocks = lib.mapAttrs' (name: vm:
+    programs.ssh.settings = lib.mapAttrs' (name: vm:
       lib.nameValuePair "${name}-microvm" {
-        hostname = vm.ipAddress;
-        extraOptions = {
-          StrictHostKeyChecking = "no";
-          UserKnownHostsFile = "/dev/null";
-        };
+        HostName = vm.ipAddress;
+        StrictHostKeyChecking = "no";
+        UserKnownHostsFile = "/dev/null";
       })
     vms;
 

@@ -35,10 +35,12 @@ in {
   # use `ssh-copy-id` to add key to remote
   # `ssh-add` to forward credentials
   programs.ssh = let
-    user = "mawz";
-    forwardAgent = true;
-    addKeysToAgent = "yes";
-    extraOptions = {
+    common = {
+      User = "mawz";
+      ForwardAgent = true;
+      AddKeysToAgent = "yes";
+    };
+    interactive = {
       RemoteCommand = "systemd-inhibit --who='SSH session' --why='Active user' --what=idle --mode=block zsh";
       RequestTTY = "yes";
     };
@@ -48,21 +50,18 @@ in {
       overrides,
     }: {
       ${host} =
-        {
-          inherit user forwardAgent addKeysToAgent extraOptions;
-          hostname = utils.hostDomain host;
-        }
+        common
+        // interactive
+        // {HostName = utils.hostDomain host;}
         // overrides;
       "${host}-git" =
-        {
-          inherit user forwardAgent addKeysToAgent;
-          hostname = utils.hostDomain host;
-        }
+        common
+        // {HostName = utils.hostDomain host;}
         // overrides;
       "${host}-decrypt" = lib.mkIf zfs ({
-          hostname = utils.hostDomain host;
-          port = 2222;
-          user = "root";
+          HostName = utils.hostDomain host;
+          Port = 2222;
+          User = "root";
         }
         // overrides);
     };
@@ -72,7 +71,7 @@ in {
     enable = true;
     includes = ["~/.ssh/transient.conf"];
     enableDefaultConfig = false;
-    matchBlocks =
+    settings =
       lib.mergeAttrsList (lib.mapAttrsToList mkHostBlocks hosts);
   };
 
