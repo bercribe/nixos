@@ -103,7 +103,7 @@ fi
 "${rebuildCmd[@]}" || exit 1
 
 # Get current generation metadata
-current=$(nh os info | grep current)
+current=$(nixos-rebuild list-generations | sed -n 2p)
 
 # Commit all changes witih the generation metadata
 if [ "$disableCommit" != true ]; then
