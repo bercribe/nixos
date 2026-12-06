@@ -6,17 +6,7 @@
   workspace,
   cid,
   inputs,
-}: {
-  config,
-  lib,
-  pkgs,
-  ...
-}: let
-  system = pkgs.stdenv.hostPlatform.system;
-  pkgsUnstable = import inputs.nixpkgs-unstable {
-    inherit system;
-    config.allowUnfree = true;
-  };
+}: {pkgs, ...}: let
   modelSecretsDir = (import ./consts.nix).model-secrets-dir;
 in {
   imports = [
@@ -35,7 +25,7 @@ in {
   };
 
   environment.systemPackages = [
-    pkgsUnstable.pi-coding-agent
+    pkgs.pi-coding-agent
   ];
   networking.hostName = hostName;
 

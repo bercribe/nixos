@@ -9,22 +9,7 @@
 
   (final: prev: let
     unstablePackages = [
-      "amdtop"
-      "devenv"
-      "gallery-dl"
-      "ghgrab"
-      "glab-tui"
-      "karakeep"
-      "lazyrsync"
-      "makemkv"
       "netwatch"
-      "nono"
-      "ollama"
-      "pi-coding-agent"
-      "pocket-tts"
-      "snitch"
-      "usbtree"
-      "whosthere"
     ];
     unstableOverlay = builtins.listToAttrs (map (package: {
         name = package;
@@ -41,14 +26,6 @@
     // unstableOverlay)
 
   (final: prev: {
-    yt-dlp = final.unstable.yt-dlp.overrideAttrs (prev: rec {
-      version = "2026.08.19";
-      src = prev.src.override {
-        tag = version;
-        hash = "sha256-BM5ZeGTmHq+1xH6G/zsuCtjLgYgfRA11ya0zIHK5p4g=";
-      };
-    });
-
     glide = glide.packages.${final.stdenv.hostPlatform.system}.default;
 
     # personal-packages

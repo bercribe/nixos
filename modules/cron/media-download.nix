@@ -42,17 +42,9 @@ in {
         rdKey = config.sops.secrets.readeck.path;
         vidDir = "/zvault/syncthing/media/vids/";
 
-        # TODO: revert unstable
-        ytDlpPinned = pkgs.unstable.python3Packages.yt-dlp.overrideAttrs (old: rec {
-          version = "2026.08.19";
-          src = old.src.override {
-            tag = version;
-            hash = "sha256-BM5ZeGTmHq+1xH6G/zsuCtjLgYgfRA11ya0zIHK5p4g=";
-          };
-        });
         dlVids =
-          pkgs.unstable.writers.writePython3Bin "dl_vids" {
-            libraries = [pkgs.unstable.python3Packages.miniflux ytDlpPinned];
+          pkgs.writers.writePython3Bin "dl_vids" {
+            libraries = with pkgs.python3Packages; [miniflux yt-dlp];
             makeWrapperArgs = [
               "--prefix"
               "PATH"
