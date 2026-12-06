@@ -11,6 +11,18 @@
   # hosts ssh server on boot for decrypting drives
   boot.initrd = {
     availableKernelModules = ["r8169"];
+    systemd = {
+      network = {
+        enable = true;
+        networks."10-lan" = {
+          matchConfig.Name = "en*";
+          networkConfig.DHCP = "yes";
+          dhcpV4Config.ClientIdentifier = "mac"; # claim the main IP
+        };
+      };
+      # ssh login goes straight to the ZFS key prompt
+      users.root.shell = "/bin/systemd-tty-ask-password-agent";
+    };
     network = {
       # This will use udhcp to get an ip address.
       # Make sure you have added the kernel module for your network driver to `boot.initrd.availableKernelModules`,
@@ -18,8 +30,6 @@
       # Static ip addresses might be configured using the ip argument in kernel command line:
       # https://www.kernel.org/doc/Documentation/filesystems/nfs/nfsroot.txt
       enable = true;
-      # FIXME
-      # udhcpc.enable = true;
       ssh = {
         enable = true;
         # To prevent ssh clients from freaking out because a different host key is used,
@@ -33,17 +43,6 @@
         # public ssh key used for login
         authorizedKeys = config.users.users.mawz.openssh.authorizedKeys.keys;
       };
-      # FIXME
-      #       postCommands = ''
-      #         # Import boot pool
-      #         zpool import ${
-      #           if config.local ? disko.zpoolName
-      #           then config.local.disko.zpoolName
-      #           else "zpool"
-      #         }
-      #         # Add the load-key command to the .profile
-      #         echo "zfs load-key -a; killall zfs" >> /root/.profile
-      #       '';
     };
   };
 }
