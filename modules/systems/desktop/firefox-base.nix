@@ -106,6 +106,7 @@ in {
     settings = {
       "browser.startup.homepage" = homepage;
       "browser.toolbars.bookmarks.visibility" = "never";
+      "general.autoScroll" = true;
       "sidebar.verticalTabs" = true;
       "sidebar.revamp" = true;
       "sidebar.new-sidebar.has-used" = true;
