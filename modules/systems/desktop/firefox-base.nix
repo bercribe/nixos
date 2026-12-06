@@ -87,10 +87,6 @@ in {
           id = "view-page-archive";
           default_area = "menupanel";
         };
-        "{d7742d87-e61d-4b78-b8a1-b469842139fa}" = {
-          id = "vimium-ff";
-          default_area = "menupanel";
-        };
         "{6b733b82-9261-47ee-a595-2dda294a4d08}" = {
           id = "yomitan";
           default_area = "navbar";
