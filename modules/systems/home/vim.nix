@@ -139,6 +139,7 @@ in {
         nvim-dap # debugger
         nvim-dap-view # debugger UI
         nvim-lspconfig # language servers
+        nvim-treesitter # syntax highlighting
         nvim-web-devicons # icons, used by fzf-lua's file/git pickers
         pkgs.errata.vimPlugins.pr-review # github PR review
         typst-preview-nvim # live preview for typst
@@ -204,22 +205,6 @@ in {
           type = "lua";
           config = ''
             require("origami").setup({})
-          '';
-        }
-        {
-          plugin = nvim-treesitter; # syntax highlighting
-          type = "lua";
-          config = ''
-            require('nvim-treesitter.configs').setup({
-              highlight = {enable = true},
-              incremental_selection = {
-                enable = true,
-                keymaps = {
-                  node_incremental = "v",
-                  node_decremental = "V",
-                },
-              },
-            })
           '';
         }
         {

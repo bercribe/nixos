@@ -109,6 +109,9 @@ vim.keymap.set({ "n", "v" }, "<leader>sz", ":FzfLua builtin<CR>")
 -- files
 vim.keymap.set({ "n", "v" }, "<leader>e", ":Oil<CR>")
 vim.keymap.set({ "n", "v" }, "<leader>E", ":Yazi<CR>")
+-- treesitter incremental selection
+vim.keymap.set("x", "v", "an", { remap = true })
+vim.keymap.set("x", "V", "in", { remap = true })
 -- git
 vim.keymap.set({ "n", "v" }, "<leader>hb", ":Gitsigns blame<CR>")
 vim.keymap.set({ "n", "v" }, "<leader>hd", ":Gitsigns preview_hunk_inline<CR>")
