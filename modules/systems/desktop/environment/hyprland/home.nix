@@ -5,6 +5,7 @@
   ...
 }: let
   cfg = config.local;
+  hypr = import ./lib.nix {inherit lib;};
 in {
   imports = [./binds.nix];
 
@@ -16,15 +17,20 @@ in {
     wayland.windowManager.hyprland = {
       enable = true;
       systemd.enable = false; # conflicts with uwsm
-      configType = "hyprlang";
+      configType = "lua";
       settings = {
         # See https://wiki.hyprland.org/Configuring/Monitors/
-        monitor = ",preferred,auto,auto";
+        monitor = {
+          output = "";
+          mode = "preferred";
+          position = "auto";
+          scale = "auto";
+        };
 
         # See https://wiki.hyprland.org/Configuring/Keywords/ for more
 
         # Execute your favorite apps at launch
-        exec-once = [
+        on = map hypr.onStart [
           "${pkgs.waybar}/bin/waybar" # status bar
           "${pkgs.networkmanagerapplet}/bin/nm-applet --indicator" # network picker
           "${pkgs.blueman}/bin/blueman-applet" # bluetooth
@@ -38,99 +44,142 @@ in {
 
         env = [
           # Set shell inside hyprland
-          "SHELL,${lib.getExe pkgs.zsh}"
+          {_args = ["SHELL" (lib.getExe pkgs.zsh)];}
         ];
 
         # For all categories, see https://wiki.hyprland.org/Configuring/Variables/
-        input = {
-          kb_layout = "us";
-          kb_variant = "";
-          kb_model = "";
-          kb_options = "";
-          kb_rules = "";
+        config = {
+          input = {
+            kb_layout = "us";
+            kb_variant = "";
+            kb_model = "";
+            kb_options = "";
+            kb_rules = "";
 
-          numlock_by_default = true;
+            numlock_by_default = true;
 
-          follow_mouse = 1;
+            follow_mouse = 1;
 
-          touchpad = {
-            natural_scroll = "yes";
-            scroll_factor = 0.3;
+            touchpad = {
+              natural_scroll = true;
+              scroll_factor = 0.3;
+            };
+
+            sensitivity = 0; # -1.0 to 1.0, 0 means no modification.
+            accel_profile = "flat";
           };
 
-          sensitivity = 0; # -1.0 to 1.0, 0 means no modification.
-          accel_profile = "flat";
-        };
+          general = {
+            # See https://wiki.hyprland.org/Configuring/Variables/ for more
 
-        general = {
-          # See https://wiki.hyprland.org/Configuring/Variables/ for more
+            gaps_in = 5;
+            gaps_out = 10;
+            border_size = 2;
+            # "col.active_border" = "rgba(33ccffee) rgba(00ff99ee) 45deg";
+            # "col.inactive_border" = "rgba(595959aa)";
 
-          gaps_in = 5;
-          gaps_out = 10;
-          border_size = 2;
-          # "col.active_border" = "rgba(33ccffee) rgba(00ff99ee) 45deg";
-          # "col.inactive_border" = "rgba(595959aa)";
+            layout = "dwindle";
 
-          layout = "dwindle";
+            # Please see https://wiki.hyprland.org/Configuring/Tearing/ before you turn this on
+            allow_tearing = false;
+          };
 
-          # Please see https://wiki.hyprland.org/Configuring/Tearing/ before you turn this on
-          allow_tearing = false;
-        };
+          decoration = {
+            # See https://wiki.hyprland.org/Configuring/Variables/ for more
 
-        decoration = {
-          # See https://wiki.hyprland.org/Configuring/Variables/ for more
+            rounding = 10;
 
-          rounding = 10;
+            blur = {
+              enabled = true;
+              size = 3;
+              passes = 1;
+            };
 
-          blur = {
+            shadow = {
+              enabled = true;
+              range = 4;
+              render_power = 3;
+              # color = "rgba(1a1a1aee)";
+            };
+          };
+
+          animations = {
             enabled = true;
-            size = 3;
-            passes = 1;
           };
 
-          shadow = {
-            enabled = true;
-            range = 4;
-            render_power = 3;
-            # color = "rgba(1a1a1aee)";
+          dwindle = {
+            # See https://wiki.hyprland.org/Configuring/Dwindle-Layout/ for more
+            preserve_split = true; # you probably want this
+          };
+
+          master = {
+            # See https://wiki.hyprland.org/Configuring/Master-Layout/ for more
+            new_status = "master";
+          };
+
+          misc = {
+            # See https://wiki.hyprland.org/Configuring/Variables/ for more
+            force_default_wallpaper = 0; # Set to 0 or 1 to disable the anime mascot wallpapers
+            mouse_move_enables_dpms = true;
+            key_press_enables_dpms = true;
           };
         };
 
-        animations = {
-          enabled = "yes";
-
-          # Some default animations, see https://wiki.hyprland.org/Configuring/Animations/ for more
-
-          bezier = "myBezier, 0.05, 0.9, 0.1, 1.05";
-
-          animation = [
-            "windows, 1, 7, myBezier"
-            "windowsOut, 1, 7, default, popin 80%"
-            "border, 1, 10, default"
-            "borderangle, 1, 8, default"
-            "fade, 1, 7, default"
-            "workspaces, 1, 6, default"
+        # Some default animations, see https://wiki.hyprland.org/Configuring/Animations/ for more
+        curve = {
+          _args = [
+            "myBezier"
+            {
+              type = "bezier";
+              points = [[0.05 0.9] [0.1 1.05]];
+            }
           ];
         };
 
-        dwindle = {
-          # See https://wiki.hyprland.org/Configuring/Dwindle-Layout/ for more
-          pseudotile = "yes"; # master switch for pseudotiling. Enabling is bound to mainMod + P in the keybinds section below
-          preserve_split = "yes"; # you probably want this
-        };
+        animation = [
+          {
+            leaf = "windows";
+            enabled = true;
+            speed = 7;
+            bezier = "myBezier";
+          }
+          {
+            leaf = "windowsOut";
+            enabled = true;
+            speed = 7;
+            bezier = "default";
+            style = "popin 80%";
+          }
+          {
+            leaf = "border";
+            enabled = true;
+            speed = 10;
+            bezier = "default";
+          }
+          {
+            leaf = "borderangle";
+            enabled = true;
+            speed = 8;
+            bezier = "default";
+          }
+          {
+            leaf = "fade";
+            enabled = true;
+            speed = 7;
+            bezier = "default";
+          }
+          {
+            leaf = "workspaces";
+            enabled = true;
+            speed = 6;
+            bezier = "default";
+          }
+        ];
 
-        master = {
-          # See https://wiki.hyprland.org/Configuring/Master-Layout/ for more
-          new_status = "master";
-        };
-
-        gesture = "3, horizontal, workspace";
-
-        misc = {
-          # See https://wiki.hyprland.org/Configuring/Variables/ for more
-          force_default_wallpaper = 0; # Set to 0 or 1 to disable the anime mascot wallpapers
-          mouse_move_enables_dpms = true;
-          key_press_enables_dpms = true;
+        gesture = {
+          fingers = 3;
+          direction = "horizontal";
+          action = "workspace";
         };
 
         # Example per-device config
@@ -140,13 +189,13 @@ in {
           sensitivity = -1;
         };
 
-        # Example windowrule v1
-        # windowrule = float, ^(kitty)$
-        # Example windowrule v2
-        # windowrulev2 = float,class:^(kitty)$,title:^(kitty)$
         # See https://wiki.hyprland.org/Configuring/Window-Rules/ for more
-        windowrulev2 = [
-          "suppressevent maximize, class:.*" # You'll probably like this.
+        window_rule = [
+          {
+            # You'll probably like this.
+            match.class = ".*";
+            suppress_event = "maximize";
+          }
         ];
       };
     };

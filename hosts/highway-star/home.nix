@@ -1,16 +1,14 @@
-{
-  config,
-  lib,
-  ...
-}: {
+{lib, ...}: let
+  hypr = import ../../modules/systems/desktop/environment/hyprland/lib.nix {inherit lib;};
+in {
   wayland.windowManager.hyprland.settings = {
-    exec-once = [
-      "[workspace 1 silent] $TERMINAL"
-      "[workspace 6 silent] firefox"
-      "[workspace 7 silent] obsidian"
-      "[workspace 8 silent] beeper"
-      "[workspace 9 silent] $TERMINAL -e ncspot"
-      "[workspace 10 silent] keepassxc"
+    on = [
+      (hypr.onStartWith {workspace = "1 silent";} "$TERMINAL")
+      (hypr.onStartWith {workspace = "6 silent";} "firefox")
+      (hypr.onStartWith {workspace = "7 silent";} "obsidian")
+      (hypr.onStartWith {workspace = "8 silent";} "beeper")
+      (hypr.onStartWith {workspace = "9 silent";} "$TERMINAL -e ncspot")
+      (hypr.onStartWith {workspace = "10 silent";} "keepassxc")
     ];
   };
   local.waybar.compactMode = true;

@@ -1,34 +1,49 @@
-{lib, ...}: {
+{
+  lib,
+  ...
+}: let
+  hypr = import ../../modules/systems/desktop/environment/hyprland/lib.nix {inherit lib;};
+in {
   wayland.windowManager.hyprland.settings = let
     main = "desc:Dell Inc. AW3423DWF 1YVF2S3";
     top = "desc:Ancor Communications Inc ROG PG279Q K5LMQS058625";
   in {
     monitor = lib.mkForce [
-      "${main}, highrr, 0x0, 1"
-      "${top}, preferred, 440x-1440, 1"
+      {
+        output = main;
+        mode = "highrr";
+        position = "0x0";
+        scale = 1;
+      }
+      {
+        output = top;
+        mode = "preferred";
+        position = "440x-1440";
+        scale = 1;
+      }
     ];
-    cursor = {
+    config.cursor = {
       no_hardware_cursors = true;
     };
-    workspace = [
-      "1,monitor:${main},default:true"
-      "2,monitor:${main}"
-      "3,monitor:${main}"
-      "4,monitor:${main}"
-      "5,monitor:${main}"
-      "6,monitor:${top},default:true"
-      "7,monitor:${top}"
-      "8,monitor:${top}"
-      "9,monitor:${top}"
-      "10,monitor:${top}"
+    workspace_rule = [
+      {workspace = "1"; monitor = main; default = true;}
+      {workspace = "2"; monitor = main;}
+      {workspace = "3"; monitor = main;}
+      {workspace = "4"; monitor = main;}
+      {workspace = "5"; monitor = main;}
+      {workspace = "6"; monitor = top; default = true;}
+      {workspace = "7"; monitor = top;}
+      {workspace = "8"; monitor = top;}
+      {workspace = "9"; monitor = top;}
+      {workspace = "10"; monitor = top;}
     ];
-    exec-once = [
-      "[workspace 1 silent] $TERMINAL"
-      "[workspace 6 silent] firefox"
-      "[workspace 6 silent] obsidian"
-      "[workspace 7 silent] beeper"
-      "[workspace 7 silent] $TERMINAL -e ncspot"
-      "[workspace 10 silent] keepassxc"
+    on = [
+      (hypr.onStartWith {workspace = "1 silent";} "$TERMINAL")
+      (hypr.onStartWith {workspace = "6 silent";} "firefox")
+      (hypr.onStartWith {workspace = "6 silent";} "obsidian")
+      (hypr.onStartWith {workspace = "7 silent";} "beeper")
+      (hypr.onStartWith {workspace = "7 silent";} "$TERMINAL -e ncspot")
+      (hypr.onStartWith {workspace = "10 silent";} "keepassxc")
     ];
   };
 
