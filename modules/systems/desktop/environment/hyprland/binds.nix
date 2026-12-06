@@ -11,6 +11,9 @@
       # See https://wiki.hyprland.org/Configuring/Keywords/ for more
       "$mainMod" = "SUPER";
 
+      # faster launch
+      layerrule = "noanim, wlr_which_key";
+
       # Example binds, see https://wiki.hyprland.org/Configuring/Binds/ for more
       bind = let
         mkMenu = menu: let
