@@ -10,6 +10,7 @@
   (final: prev: let
     unstablePackages = [
       "netwatch"
+      "obsidian"
     ];
     unstableOverlay = builtins.listToAttrs (map (package: {
         name = package;
@@ -42,15 +43,6 @@
     # ncspot = prev.ncspot.override (prev: {
     #   withCover = true;
     # });
-
-    # fixes fcitx5 in obsidian
-    # https://fcitx-im.org/wiki/Using_Fcitx_5_on_Wayland#Chromium_.2F_Electron
-    obsidian = prev.obsidian.overrideAttrs (prev: {
-      postFixup = ''
-        wrapProgram $out/bin/obsidian \
-          --add-flags "--enable-wayland-ime"
-      '';
-    });
 
     # prevent file browser from hijacking default FileChooser status
     thunar = prev.thunar.overrideAttrs (prev: {
