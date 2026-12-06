@@ -1,5 +1,4 @@
 {
-  pkgs,
   config,
   lib,
   ...
@@ -16,7 +15,7 @@ in {
     services.resolved.enable = true;
     services.mullvad-vpn.enable = true;
     # for GUI
-    services.mullvad-vpn.package = pkgs.mullvad-vpn;
+    services.mullvad-vpn.gui.enable = true;
 
     # fixes conflict between mullvad and home wireguard server by forcing home server for everything
     # remember to enable local network sharing in mullvad
