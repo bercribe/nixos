@@ -1,6 +1,7 @@
 {
   nixpkgs-unstable,
   errata,
+  glide,
   karatui,
   ...
 }: [
@@ -47,6 +48,8 @@
         hash = "sha256-BM5ZeGTmHq+1xH6G/zsuCtjLgYgfRA11ya0zIHK5p4g=";
       };
     });
+
+    glide = glide.packages.${final.stdenv.hostPlatform.system}.default;
 
     # personal-packages
     karatui = karatui.packages.${final.stdenv.hostPlatform.system}.default;

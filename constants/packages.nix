@@ -212,6 +212,7 @@ in {
         gale # thunderstore mod manager
         ghostty # terminal
         gimp # photo editor
+        glide # vim flavored firefox
         godot_4 # game engine
         handbrake # video transcoding
         imagemagick # image viewer

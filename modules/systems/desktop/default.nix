@@ -104,7 +104,7 @@ in {
   # Set defaults
   environment.variables = with pkgs;
   with lib; {
-    BROWSER = getExe firefox;
+    BROWSER = getExe glide;
     EDITOR = "nvim"; # need to use the proper version on the path
     OPENER = "${getExe handlr} open";
     SHELL = getExe zsh;

@@ -1,7 +1,4 @@
-{
-  lib,
-  ...
-}: let
+{lib, ...}: let
   hypr = import ../../modules/systems/desktop/environment/hyprland/lib.nix {inherit lib;};
 in {
   wayland.windowManager.hyprland.settings = let
@@ -26,20 +23,52 @@ in {
       no_hardware_cursors = true;
     };
     workspace_rule = [
-      {workspace = "1"; monitor = main; default = true;}
-      {workspace = "2"; monitor = main;}
-      {workspace = "3"; monitor = main;}
-      {workspace = "4"; monitor = main;}
-      {workspace = "5"; monitor = main;}
-      {workspace = "6"; monitor = top; default = true;}
-      {workspace = "7"; monitor = top;}
-      {workspace = "8"; monitor = top;}
-      {workspace = "9"; monitor = top;}
-      {workspace = "10"; monitor = top;}
+      {
+        workspace = "1";
+        monitor = main;
+        default = true;
+      }
+      {
+        workspace = "2";
+        monitor = main;
+      }
+      {
+        workspace = "3";
+        monitor = main;
+      }
+      {
+        workspace = "4";
+        monitor = main;
+      }
+      {
+        workspace = "5";
+        monitor = main;
+      }
+      {
+        workspace = "6";
+        monitor = top;
+        default = true;
+      }
+      {
+        workspace = "7";
+        monitor = top;
+      }
+      {
+        workspace = "8";
+        monitor = top;
+      }
+      {
+        workspace = "9";
+        monitor = top;
+      }
+      {
+        workspace = "10";
+        monitor = top;
+      }
     ];
     on = [
       (hypr.onStartWith {workspace = "1 silent";} "$TERMINAL")
-      (hypr.onStartWith {workspace = "6 silent";} "firefox")
+      (hypr.onStartWith {workspace = "6 silent";} "glide")
       (hypr.onStartWith {workspace = "6 silent";} "obsidian")
       (hypr.onStartWith {workspace = "7 silent";} "beeper")
       (hypr.onStartWith {workspace = "7 silent";} "$TERMINAL -e ncspot")

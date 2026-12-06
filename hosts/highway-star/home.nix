@@ -4,7 +4,7 @@ in {
   wayland.windowManager.hyprland.settings = {
     on = [
       (hypr.onStartWith {workspace = "1 silent";} "$TERMINAL")
-      (hypr.onStartWith {workspace = "6 silent";} "firefox")
+      (hypr.onStartWith {workspace = "6 silent";} "glide")
       (hypr.onStartWith {workspace = "7 silent";} "obsidian")
       (hypr.onStartWith {workspace = "8 silent";} "beeper")
       (hypr.onStartWith {workspace = "9 silent";} "$TERMINAL -e ncspot")

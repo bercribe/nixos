@@ -10,7 +10,7 @@
   config.local.constants.mime-types = let
     defaultApps = {
       directory = "yazi.desktop";
-      browser = "firefox.desktop";
+      browser = "glide.desktop";
       text = "nvim.desktop";
       image = "imv.desktop";
       video = "mpv.desktop";
