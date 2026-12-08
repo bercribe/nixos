@@ -106,13 +106,15 @@ in {
     # apply with a browser restart
     settings = {
       "browser.startup.homepage" = homepage;
+      "browser.startup.page" = 3; # restore previous session
       "browser.toolbars.bookmarks.visibility" = "never";
-      "general.autoScroll" = true;
-      "sidebar.verticalTabs" = true;
-      "sidebar.revamp" = true;
-      "sidebar.new-sidebar.has-used" = true;
-      "sidebar.main.tools" = "syncedtabs,history,bookmarks";
       "browser.uiCustomization.horizontalTabstrip" = ["tabbrowser-tabs"];
+      "general.autoScroll" = true;
+      "sidebar.main.tools" = "syncedtabs,history,bookmarks";
+      "sidebar.new-sidebar.has-used" = true;
+      "sidebar.revamp" = true;
+      "sidebar.verticalTabs" = true;
+      "signon.rememberSignons" = false;
     };
     bookmarks = {
       force = true;
