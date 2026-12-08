@@ -8,6 +8,7 @@
 in {
   # to apply these, visit about:support and click "Refresh Firefox..."
   enable = true;
+  nativeMessagingHosts = [pkgs.keepassxc];
   policies = {
     # found at about:support
     # details here https://mozilla.github.io/policy-templates/#extensionsettings

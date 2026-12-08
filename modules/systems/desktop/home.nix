@@ -34,7 +34,15 @@
       Browser.Enabled = true;
       FdoSecrets.Enabled = true;
       FdoSecrets.UnlockBeforeSearch = false;
-      GUI.ApplicationTheme = "dark";
+      General = {
+        AutoGeneratePasswordForNewEntries = true;
+        ConfigVersion = 2;
+      };
+      GUI = {
+        ApplicationTheme = "dark";
+        ShowTrayIcon = true;
+        TrayIconAppearance = "colorful";
+      };
     };
   };
 
