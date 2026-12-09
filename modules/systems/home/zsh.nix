@@ -27,8 +27,13 @@
     zsh-abbr = {
       enable = true;
       abbreviations = {
+        "git a" = ''git add .'';
+        "git ca" = ''git commit --amend'';
+        "git l" = ''git log'';
         "git m" = ''git commit -m "%%"'';
         "git ro" = ''git rebase -i origin'';
+        "git s" = ''git status'';
+        "git sh" = ''git show HEAD'';
         # https://piechowski.io/post/git-commands-before-reading-code/
         "git bugs" = "git log -i -E --grep=\"fix|bug|broken\" --name-only --format='' | sort | uniq -c | sort -nr | head -20";
         "git churn" = ''git log --format=format: --name-only --since="1 year ago" | sort | uniq -c | sort -nr | head -20'';
