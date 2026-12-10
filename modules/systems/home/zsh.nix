@@ -31,6 +31,7 @@
         "git ca" = ''git commit --amend'';
         "git l" = ''git log'';
         "git m" = ''git commit -m "%%"'';
+        "git pr" = ''git pull --rebase'';
         "git ro" = ''git rebase -i origin'';
         "git s" = ''git status'';
         "git sh" = ''git show HEAD'';
