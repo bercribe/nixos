@@ -84,6 +84,7 @@
     tempe
     timer
     timers
+    tmux-move-pane
     trash
     tryna
     tsl

@@ -43,6 +43,7 @@
 
       bind u switch-client -l
       bind g display-popup -E "st"
+      bind S display-popup -E "tmp"
       bind e run-shell "${lib.getExe editScrollback}"
       bind y run-shell "tmux set-buffer -w '${pane_path}'"
       bind a run-shell 'tmux display-popup -E "fa \"${pane_path}\""'
