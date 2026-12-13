@@ -3,6 +3,7 @@
   lib,
   ...
 }: let
+  # note: don't forget to follow RSS feeds for packages of interest
   core = with pkgs; [
     bat # better cat
     broot # better tree
