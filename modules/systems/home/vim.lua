@@ -240,6 +240,17 @@ vim.keymap.set({ "n", "v" }, "<leader>xG", ":execute '!opn $(gtgh --path \"%\" -
 vim.keymap.set({ "n", "v" }, "<leader>lf", vim.lsp.buf.format)
 vim.keymap.set({ "n", "v" }, "<leader>ld", vim.lsp.buf.definition)
 vim.keymap.set({ "n", "v" }, "<leader>lt", vim.lsp.buf.type_definition)
+vim.keymap.set("n", "<leader>lv", function()
+    local on = vim.diagnostic.config().virtual_lines
+    vim.diagnostic.config({ virtual_lines = not on and { current_line = true } or false })
+end)
+
+-- show error below line
+vim.diagnostic.config({
+    virtual_lines = { current_line = true },
+    severity_sort = true,
+    float = { border = "rounded", source = true },
+})
 
 vim.api.nvim_create_autocmd("LspAttach", {
     group = vim.api.nvim_create_augroup("lsp", {}),
