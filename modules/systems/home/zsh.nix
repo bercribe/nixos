@@ -123,6 +123,9 @@
         alias -s rs='$EDITOR'
         alias -s html=opn
 
+        # devenv
+        eval "$(devenv hook zsh)"
+
         # fixes nix-shell and nix develop to use zsh
         ${lib.getExe pkgs.any-nix-shell} zsh --info-right | source /dev/stdin
       '';
