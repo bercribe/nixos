@@ -150,9 +150,9 @@ end)
 -- ├───────────────────┼──────────────┼──────────────────┼──────────────┼──────────────────┤
 -- │ nothing           │              │ xb               │ xo           │ xt               │
 -- │ selection         │ xf           │                  │ xo (sel)     │ xt (sel)         │
--- │ path (%)          │              │ xb (path)        │ xo (path)    │ xt (path)        │
--- │ cmd in buffer     │              │ xc (sh)          │ xc (peek)    │                  │
--- │                   │              │ xp (python)      │ xp (peek)    │                  │
+-- │ path (%)          │              │ xB (path)        │ xO (path)    │ xT (path)        │
+-- │ cmd in buffer     │              │ xc (sh)          │ xC (peek)    │                  │
+-- │                   │              │ xp (python)      │ xP (peek)    │                  │
 -- └───────────────────┴──────────────┴──────────────────┴──────────────┴──────────────────┘
 -- filter: pipe selection through command, replace
 vim.keymap.set("v", "<leader>xf", ":!")
