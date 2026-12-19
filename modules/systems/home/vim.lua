@@ -9,8 +9,17 @@ vim.o.shiftwidth = 4
 vim.o.expandtab = true
 vim.o.foldlevel = 99
 vim.o.foldlevelstart = 99
--- this doesn't reliably get set in tmux sessions over ssh
-vim.o.termguicolors = true;
+vim.o.termguicolors = true; -- this doesn't reliably get set in tmux sessions over ssh
+vim.o.ignorecase = true
+vim.o.smartcase = true
+vim.o.undofile = true
+vim.o.scrolloff = 8
+vim.o.splitright = true
+vim.o.splitbelow = true
+vim.o.inccommand = "split"
+vim.o.updatetime = 250
+vim.o.confirm = true
+vim.o.cursorline = true
 
 -- binds
 -- switch to alt file
