@@ -36,11 +36,6 @@ in {
             description = "Sets expandtab option";
             default = true;
           };
-          commentPattern = mkOption {
-            type = str;
-            description = "Populates comment bind";
-            default = "";
-          };
         };
       });
       description = "FileType autocmds. Keyed on pattern to use, usually the file extension. Check using :set filetype";
@@ -110,20 +105,9 @@ in {
       # check with :set filetype
       filetypes = {
         "*" = {};
-        astro.commentPattern = "//";
-        cpp.commentPattern = "//";
-        gdscript.commentPattern = "#";
-        gleam.commentPattern = "//";
         gleam.tabsize = 2;
-        glsl.commentPattern = "//";
         json.tabsize = 2;
-        lua.commentPattern = "--";
-        nix.commentPattern = "#";
         nix.tabsize = 2;
-        python.commentPattern = "#";
-        rust.commentPattern = "//";
-        sh.commentPattern = "#";
-        typst.commentPattern = "//";
         yaml.tabsize = 2;
       };
     };
@@ -238,25 +222,6 @@ in {
             '')
             cfg.filetypes);
 
-        commentCommands = with lib; ''
-          local comment_patterns = {
-          ${
-            concatStringsSep "\n" ((mapAttrsToList (pattern: {commentPattern, ...}: ''${pattern} = "${commentPattern} <CR>",'')) (filterAttrs (_: {commentPattern, ...}: ((stringLength commentPattern) > 0)) cfg.filetypes))
-          }
-          }
-
-          vim.keymap.set({"n", "v"}, "<leader>cl", function()
-            local comment_pattern = comment_patterns[vim.bo.filetype] or ""
-            local keys = vim.api.nvim_replace_termcodes(":norm 0i" .. comment_pattern, true, false, true)
-            vim.api.nvim_feedkeys(keys, "n", false)
-          end)
-          vim.keymap.set({"n", "v"}, "<leader>cr", function()
-            local comment_pattern = comment_patterns[vim.bo.filetype] or ""
-            local keys = vim.api.nvim_replace_termcodes(":norm I" .. comment_pattern, true, false, true)
-            vim.api.nvim_feedkeys(keys, "n", false)
-          end)
-        '';
-
         astroTsFixup = ''
           vim.lsp.config['astro'] = {
             init_options = {
@@ -268,9 +233,6 @@ in {
         '';
       in ''
         ${builtins.readFile ./vim.lua}
-
-        -- comment commands
-        ${commentCommands}
 
         -- lsp servers
         ${astroTsFixup}
