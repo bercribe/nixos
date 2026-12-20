@@ -61,6 +61,16 @@ in {
       nix-direnv.enable = true;
     };
     programs.devenv.enable = true;
+    programs.secretspec = {
+      enable = true;
+      package = config.programs.devenv.package;
+      settings = {
+        defaults = {
+          provider = "sops";
+          profile = "development";
+        };
+      };
+    };
 
     programs.delta = {
       enable = true;
