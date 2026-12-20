@@ -197,6 +197,10 @@ in {
 
     user-desktop =
       # GUI
+      # the following packages shadow their home manager alternatives,
+      # which wrap policies into the package def
+      # firefox # browser
+      # glide # vim flavored firefox
       [
         anki # SRS app
         audacity # audio software
@@ -209,12 +213,10 @@ in {
         darktable # photo editor
         discord # voice chat
         elektroid # elektron transfer
-        firefox # browser
         foot # terminal
         gale # thunderstore mod manager
         ghostty # terminal
         gimp # photo editor
-        glide # vim flavored firefox
         godot_4 # game engine
         handbrake # video transcoding
         imagemagick # image viewer
