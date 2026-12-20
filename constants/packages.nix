@@ -55,6 +55,7 @@
     cpath
     ding
     file-actions
+    genpass
     git-branch
     git-commit
     git-mk-remote
