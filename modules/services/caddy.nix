@@ -97,7 +97,7 @@ in {
           group = config.services.caddy.group;
 
           dnsProvider = "cloudflare";
-          credentialsFile = config.sops.secrets."cloudflare/lego".path;
+          environmentFile = config.sops.secrets."cloudflare/lego".path;
 
           # possible fix for:
           # Could not validate ARI 'replaces' field :: requester account did not request the certificate being replaced by this order
