@@ -18,6 +18,10 @@
           nmcli connection up home-lan
           mullvad connect
         '')
+        (pkgs.writeShellScriptBin "hotspot" ''
+          mullvad disconnect
+          wifi switch whitesnake
+        '')
       ];
 
       local.network.mullvad.enable = true;

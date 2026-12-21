@@ -115,11 +115,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797773016,
-        "narHash": "sha256-IRThtiudKXoOnT5b8WhnuRLsmCLrzR5bKMia4xPop6E=",
+        "lastModified": 1797824472,
+        "narHash": "sha256-u7fmLHqkn14mlz6e+djDkfUFwRaL/7dhlgiWNnBKLaQ=",
         "owner": "bercribe",
         "repo": "errata",
-        "rev": "e3b345b7b3f0357bf253e93bde00e0cd919678d9",
+        "rev": "e81ec52b646fab9e28371faa50e172505cbe188b",
         "type": "github"
       },
       "original": {
