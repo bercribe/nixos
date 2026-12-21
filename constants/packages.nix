@@ -38,6 +38,7 @@
     up # interactive pipe builder
     wget # network util
     yazi # terminal file manager
+    yq # jq for yaml and xml
     zip # zip compressor
   ];
   # the following packages would be in `core`
