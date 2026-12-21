@@ -44,6 +44,7 @@
 
         jctl = "journalctl";
         jfu = "journalctl -f -u";
+        nss = "nix shell stable#%%";
         nsu = "nix shell github:NixOS/nixpkgs/nixos-unstable#%%";
         sctl = "systemctl";
         vim = "nvim";

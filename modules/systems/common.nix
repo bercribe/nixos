@@ -35,6 +35,9 @@
   nix.gc.automatic = true;
   nix.optimise.automatic = true;
 
+  # stable reference for `nix shell`
+  nix.registry.stable.flake = inputs.nixpkgs;
+
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
