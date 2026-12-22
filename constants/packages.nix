@@ -256,6 +256,7 @@ in {
         ollama # local LLM
         pandoc # conversion util
         qmk # keyboard firmware
+        ttyper # typing speed test
         typst # document editor
         wev # shows keyboard inputs
         yt-dlp # youtube downloader
