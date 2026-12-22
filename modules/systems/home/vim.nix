@@ -185,6 +185,13 @@ in {
             })";
         }
         {
+          plugin = mini-surround; # modify parens and quotes
+          type = "lua";
+          config = ''
+            require('mini.surround').setup()
+          '';
+        }
+        {
           plugin = nvim-origami; # folding
           type = "lua";
           config = ''
