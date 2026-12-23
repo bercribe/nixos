@@ -83,7 +83,9 @@ in {
   # program defaults
   xdg = {
     # fixes issue where some applications would not open `lf` in its own window
-    portal.xdgOpenUsePortal = true;
+    # disabling because it interferes with normal mimetype operation,
+    # popping open a picker when it already has a default set
+    # portal.xdgOpenUsePortal = true;
     terminal-exec = {
       enable = true;
       settings = {
