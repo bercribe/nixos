@@ -45,6 +45,7 @@ in {
 
   config = {
     local.vim = {
+      # :help lspconfig-all
       languageServers = with pkgs; {
         astro = astro-language-server;
         bashls = bash-language-server;
@@ -53,6 +54,7 @@ in {
         gleam = gleam;
         glsl_analyzer = glsl_analyzer; # shader lsp
         glslls = lib.mkIf (lib.meta.availableOn pkgs.stdenv.hostPlatform glslls) glslls; # shader lsp
+        gopls = gopls;
         jsonls = vscode-langservers-extracted;
         just = just-lsp;
         lua_ls = lua-language-server;
@@ -66,7 +68,7 @@ in {
         ts_ls = typescript-language-server;
         yamlls = yaml-language-server;
       };
-      # https://github.com/tree-sitter/tree-sitter/wiki/List-of-parsers
+      # nh search treesitter-parsers
       treesitterParsers = [
         "astro"
         "bash"
@@ -75,6 +77,7 @@ in {
         "gdscript"
         "gleam"
         "glsl"
+        "go"
         "html"
         "javascript"
         "json"
@@ -95,6 +98,7 @@ in {
         "bash"
         "cpp"
         "css"
+        "go"
         "godot~4.7"
         "html"
         "javascript"
@@ -104,7 +108,7 @@ in {
         "rust"
         "typescript"
       ];
-      # check with :set filetype
+      # :set filetype
       filetypes = {
         "*" = {};
         gleam.tabsize = 2;
@@ -121,11 +125,9 @@ in {
       withPython3 = false;
       plugins = with pkgs.vimPlugins; [
         blink-cmp-git # completion source for issues/PRs/commits/mentions
-        fzf-lua # quick opener w/ fzf
         nvim-dap # debugger
         nvim-dap-view # debugger UI
         nvim-lspconfig # language servers
-        nvim-treesitter # syntax highlighting
         nvim-web-devicons # icons, used by fzf-lua's file/git pickers
         pkgs.errata.vimPlugins.pr-review # github PR review
         typst-preview-nvim # live preview for typst
@@ -176,6 +178,13 @@ in {
             require('devdocs').setup({
               ensure_installed = {${lib.concatMapStringsSep ", " (l: "'${l}'") cfg.devdocsLanguages}},
             })
+          '';
+        }
+        {
+          plugin = fzf-lua; # quick opener w/ fzf
+          type = "lua";
+          config = ''
+            require('fzf-lua').register_ui_select()
           '';
         }
         {

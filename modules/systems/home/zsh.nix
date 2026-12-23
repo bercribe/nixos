@@ -52,7 +52,7 @@
         # TODO: promote these to scripts?
         agent = "nono run --profile pi --allow-cwd -- pi";
         doro = "bb timer 30m";
-        "project init" = ''git init && devenv init --include-envrc && just --init && echo "remember to track in forgejo"'';
+        "project init" = ''git init && devenv init && just --init && echo "remember to track in forgejo"'';
       };
       globalAbbreviations = {
         C = ''| copy'';
