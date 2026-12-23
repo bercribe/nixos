@@ -97,6 +97,9 @@
   sops.secrets.readeck = {
     path = "/home/mawz/.config/readeck/api_key";
   };
+  xdg.configFile."miniflux/url" = {
+    text = local.utils.serviceUrl "miniflux";
+  };
   xdg.configFile."readeck/url" = {
     text = local.utils.serviceUrl "readeck";
   };
