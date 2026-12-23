@@ -264,6 +264,7 @@ in {
       ]
       ++ (with errata; [
         boop # indicate command success or failure
+        dl-vids # batch video download util
         encrypt-pdf # simple pdf util
         epub-clean # ebook utility
         generate-pod # TTS on readeck articles
