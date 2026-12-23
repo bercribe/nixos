@@ -47,6 +47,9 @@ vim.keymap.set({ "n", "v" }, "<leader>cu", ":norm ^diwx<CR>")
 -- black hole delete
 vim.keymap.set("v", "<leader>d", '"_d')
 vim.keymap.set("n", "<leader>dd", '"_dd')
+-- sorting
+vim.keymap.set("n", "<leader>oa", "vi{:sort<CR>")
+vim.keymap.set("n", "<leader>ol", "vi[:sort<CR>")
 -- paste
 vim.keymap.set({ "n", "v" }, "<leader>p", '"+p')
 -- quickfix
