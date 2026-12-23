@@ -62,6 +62,7 @@ in {
         rust_analyzer = rust-analyzer;
         sqls = sqls;
         tinymist = tinymist; # typst lsp
+        tombi = tombi;
         ts_ls = typescript-language-server;
         yamlls = yaml-language-server;
       };
@@ -83,6 +84,7 @@ in {
         "python"
         "rust"
         "sql"
+        "toml"
         "typescript"
         "typst"
         "yaml"
