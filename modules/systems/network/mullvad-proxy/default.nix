@@ -15,7 +15,7 @@
   # Mullvad WireGuard config values
   address = "10.69.117.208/32";
   dns = "10.64.0.1";
-  peer = builtins.elemAt (import ./endpoints.nix).stockholm 15;
+  peer = builtins.elemAt (import ./endpoints.nix).stockholm 3;
   peerPublicKey = peer.public-key;
   peerEndpoint = peer.endpoint;
 in {

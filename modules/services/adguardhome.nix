@@ -14,10 +14,9 @@ in {
   config = lib.mkIf cfg.enable {
     services.adguardhome = {
       enable = true;
-      inherit port;
       openFirewall = true;
       settings = {
-        http.port = port;
+        http.address = "127.0.0.1:${toString port}";
         filters = [
           {
             enabled = true;

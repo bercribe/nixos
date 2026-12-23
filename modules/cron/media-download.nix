@@ -43,13 +43,13 @@ in {
         vidDir = "/zvault/syncthing/media/vids/";
 
         dlVids =
-          pkgs.writers.writePython3Bin "dl_vids" {
-            libraries = with pkgs.python3Packages; [miniflux yt-dlp];
+          pkgs.unstable.writers.writePython3Bin "dl_vids" {
+            libraries = with pkgs.unstable.python3Packages; [miniflux yt-dlp];
             makeWrapperArgs = [
               "--prefix"
               "PATH"
               ":"
-              "${lib.makeBinPath [pkgs.ffmpeg]}"
+              "${lib.makeBinPath [pkgs.unstable.ffmpeg]}"
             ];
           } ''
             from datetime import datetime, timezone
@@ -78,8 +78,7 @@ in {
             mf_cli = get_miniflux_client()
             yt_cli = yt_dlp.YoutubeDL(params={
                 "paths": _paths,
-                # TODO: uncomment
-                # "proxy": "${config.local.network.mullvad-proxy.url}",
+                "proxy": "${config.local.network.mullvad-proxy.url}",
             })
 
 
