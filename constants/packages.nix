@@ -270,6 +270,7 @@ in {
         getpod # downoad video as podcast
         getsong # download song
         getsubs # download subtitles
+        minic # miniflux utilities
         notification # system notification utility
         oo # open obsidian
         printdoc # CLI convenience
