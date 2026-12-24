@@ -50,6 +50,7 @@ vim.keymap.set("n", "<leader>dd", '"_dd')
 -- sorting
 vim.keymap.set("n", "<leader>oa", "vi{:sort<CR>")
 vim.keymap.set("n", "<leader>ol", "vi[:sort<CR>")
+vim.keymap.set("v", "<leader>o", ":sort<CR>")
 -- paste
 vim.keymap.set({ "n", "v" }, "<leader>p", '"+p')
 -- quickfix
@@ -306,6 +307,7 @@ vim.lsp.config("clangd", { cmd = { "clangd", "--fallback-style=webkit" } })
 vim.lsp.config("glslls", { cmd = { "glslls", "--stdin", "--target-env=opengl" } })
 vim.lsp.config("lua_ls", { settings = { Lua = { workspace = { library = vim.api.nvim_get_runtime_file("", true) } } } }) -- for vim symbols
 vim.lsp.config("nixd", { settings = { nixd = { formatting = { command = { "alejandra" } } } } })
+vim.lsp.config("rust_analyzer", { settings = { ['rust-analyzer'] = { check = { command = 'clippy' } } } })
 vim.lsp.config('sqls', { cmd = { "sqls", "-config", "sqls.yml" } })
 
 -- disable completion for markdown
