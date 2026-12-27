@@ -83,8 +83,8 @@
     enable = true;
     settings = {
       url = local.utils.serviceUrl "karakeep";
-      list_id = "ivmnikdds455unndi4nuyoah";
       api_key_path = config.sops.secrets.karakeep.path;
+      default_list_id = "ivmnikdds455unndi4nuyoah";
     };
   };
 

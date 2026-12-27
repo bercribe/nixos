@@ -34,6 +34,7 @@
     };
     karatui = {
       url = "github:bercribe/karatui";
+      # url = "path:/home/mawz/sources/karatui";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

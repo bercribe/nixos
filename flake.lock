@@ -300,11 +300,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1782356959,
-        "narHash": "sha256-Jc0TYTFlvAAWrOPghiTElAJSdGR6MdQ+fq1ddK0jVC8=",
+        "lastModified": 1798384223,
+        "narHash": "sha256-IPZNedSbXw6R1m77NCFOUwDspryRCXeHnHz2ReeXnfY=",
         "owner": "bercribe",
         "repo": "karatui",
-        "rev": "62755d14d256fd1cd7ebb8c9f1d624e611db0a80",
+        "rev": "fe254031660f35ba6e375e07de464764fae196d1",
         "type": "github"
       },
       "original": {
