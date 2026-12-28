@@ -209,7 +209,7 @@ in {
           Monitoring = monitoringServices;
         }
       ];
-      environmentFile = config.sops.templates."homepage.env".path;
+      environmentFiles = [config.sops.templates."homepage.env".path];
     };
 
     local.reverseProxy = {

@@ -167,7 +167,7 @@ in {
     local.reverseProxy = {
       enable = true;
       services.home-assistant = {
-        port = config.services.home-assistant.config.http.server_port;
+        port = 8123; # 26.11 regression https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2611.section.md
       };
     };
   };
