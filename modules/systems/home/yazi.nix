@@ -50,7 +50,7 @@ in {
         mgr.linemode = "size";
         opener.open = [
           {
-            run = ''$OPENER "$@"'';
+            run = ''$OPENER %s'';
             desc = "Open";
             orphan = true;
           }
@@ -107,7 +107,7 @@ in {
             }
             {
               on = "A";
-              run = ''shell 'fa "$0"' --block'';
+              run = ''shell 'fa %h' --block'';
               desc = "File actions";
             }
             # shortcuts
