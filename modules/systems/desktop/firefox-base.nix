@@ -99,6 +99,10 @@ in {
       };
     in
       with lib; mapAttrs makeExtension extensions;
+    Handlers.mimeTypes."application/pdf" = {
+      action = "saveToDisk";
+      ask = false;
+    };
   };
   profiles.mawz = {
     isDefault = true;
