@@ -23,6 +23,7 @@ in {
     ls = "eza";
   };
   programs.zsh.zsh-abbr.abbreviations = {
+    gcf = "git clone forgejo@${local.utils.plainUrl "forgejo"}:mawz/%%.git";
     scan = "scanimage -d pixma:04A91912_515996 --format=tiff -b --resolution=300 --button-controlled=yes";
     wake-hd = config.local.constants.hosts.heavens-door.macs |> map (mac: "wol ${mac}") |> lib.concatStringsSep ";";
   };

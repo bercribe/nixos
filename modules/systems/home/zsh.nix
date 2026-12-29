@@ -41,6 +41,7 @@
         "git crisis" = ''git log --oneline --since="1 year ago" | grep -iE 'revert|hotfix|emergency|rollback' '';
         "git pace" = "git log --format='%ad' --date=format:'%Y-%m' | sort | uniq -c";
         "git who" = "git shortlog -sn --no-merges";
+        gcg = "git clone git@github.com:%%.git";
 
         jctl = "journalctl";
         jfu = "journalctl -f -u";
