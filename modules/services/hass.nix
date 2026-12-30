@@ -132,6 +132,7 @@ in {
 
     sops.secrets."mosquitto/hass" = {};
     sops.secrets."mosquitto/frigate" = {};
+    # mosquitto_sub -h 127.0.0.1 -p 1883 -t "frigate/events" -u hass -P <>
     services.mosquitto = {
       enable = true;
       # logType = ["all"];

@@ -11,7 +11,7 @@ in {
     ./adguardhome.nix
     ./caddy.nix
     ./forgejo.nix
-    ./frigate.nix
+    ./frigate
     ./gatus.nix
     ./hass.nix
     ./healthchecks.nix

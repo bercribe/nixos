@@ -120,6 +120,11 @@ in {
         lib,
         ...
       }: {
+        # sudo nixos-container run frigate -- systemctl stop frigate
+        # sudo nixos-container run frigate -- systemd-run --wait --pipe -p User=frigate -p SupplementaryGroups="render coral" coral-test
+        # sudo nixos-container run frigate -- systemctl start frigate
+        environment.systemPackages = [(pkgs.callPackage ./coral-test.nix {})];
+
         # intel hardware accel
         hardware.graphics = {
           enable = true;
@@ -183,6 +188,7 @@ in {
           };
         };
         systemd.services.frigate.serviceConfig.EnvironmentFile = envPath;
+        systemd.services.frigate.serviceConfig.RestrictAddressFamilies = ["AF_NETLINK"];
 
         services.go2rtc = {
           enable = true;
