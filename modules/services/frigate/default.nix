@@ -4,6 +4,11 @@
   local,
   ...
 }: let
+  # debugging:
+  # last 5 events
+  # sudo nixos-container run frigate -- curl -s 'http://127.0.0.1:5000/api/events?limit=5' | nix run nixpkgs#jq -- -r '.[] | "\(.start_time | floor | todate)  \(.camera)  \(.label)"'
+  # camera stats
+  # sudo nixos-container run frigate -- curl -s http://127.0.0.1:5000/api/stats | nix run nixpkgs#jq -- -c '(.cameras | map_values({camera_fps, process_fps, skipped_fps, detection_fps})), (.detectors | map_values(.inference_speed))'
   cfg = config.local.services.frigate;
   utils = local.utils;
 
