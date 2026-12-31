@@ -255,6 +255,22 @@ vim.keymap.set("v", "<leader>xP", function()
     vim.api.nvim_echo({ { output } }, false, {})
 end)
 
+-- tmux seamless nav
+for key, flag in pairs({ h = '-L', j = '-D', k = '-U', l = '-R' }) do
+    vim.keymap.set({ 'n', 'i', 't' }, '<M-' .. key .. '>', function()
+        local win = vim.api.nvim_get_current_win()
+        vim.cmd.wincmd(key)
+        -- Already at the edge, so move to the next tmux pane
+        if win == vim.api.nvim_get_current_win() and vim.env.TMUX then
+            vim.fn.system({ 'tmux', 'select-pane', '-t', vim.env.TMUX_PANE, flag })
+        end
+    end)
+end
+-- last window
+vim.keymap.set({ 'n', 'i', 't' }, '<M-Bslash>', function()
+    vim.cmd.wincmd('p')
+end)
+
 -- bespoke oneshots
 vim.keymap.set({ "n", "v" }, "<leader>xa", ':te fa "%"<CR>i')
 vim.keymap.set({ "n", "v" }, "<leader>xg",

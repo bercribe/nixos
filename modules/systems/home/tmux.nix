@@ -55,6 +55,12 @@
       bind -r % split-window -h
       bind -r '"' split-window -v
 
+      # vim seamless nav
+      bind h if -F '#{m/r:^n?vim$,#{pane_current_command}}' 'send-keys M-h' 'select-pane -L'
+      bind j if -F '#{m/r:^n?vim$,#{pane_current_command}}' 'send-keys M-j' 'select-pane -D'
+      bind k if -F '#{m/r:^n?vim$,#{pane_current_command}}' 'send-keys M-k' 'select-pane -U'
+      bind l if -F '#{m/r:^n?vim$,#{pane_current_command}}' 'send-keys M-l' 'select-pane -R'
+
       # for switching split direction
       bind -r S-Up move-pane -h -t '.{up-of}'
       bind -r S-Down move-pane -h -t '.{down-of}'
