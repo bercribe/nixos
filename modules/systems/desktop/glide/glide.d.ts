@@ -1,0 +1,1 @@
+/home/mawz/.config/glide/glide.d.ts

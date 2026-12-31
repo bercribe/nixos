@@ -7,7 +7,7 @@
 }: {
   imports = [
     ./firefox.nix
-    ./glide.nix
+    ./glide
     ../helpers/sops.nix
   ];
 
