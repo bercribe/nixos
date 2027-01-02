@@ -66,14 +66,11 @@ in {
         monitor = top;
       }
     ];
-    on = [
-      (hypr.onStartWith {workspace = "1 silent";} "$TERMINAL")
-      (hypr.onStartWith {workspace = "6 silent";} "glide")
-      (hypr.onStartWith {workspace = "6 silent";} "obsidian")
-      (hypr.onStartWith {workspace = "7 silent";} "beeper")
-      (hypr.onStartWith {workspace = "7 silent";} "$TERMINAL -e ncspot")
-      (hypr.onStartWith {workspace = "10 silent";} "keepassxc")
-    ];
+  };
+  local.hyprland.apps = {
+    obsidian.workspace = 6;
+    beeper.workspace = 7;
+    ncspot.workspace = 7;
   };
 
   programs.waybar.settings.mainBar."hyprland/workspaces"."format-icons" = lib.mkForce {
