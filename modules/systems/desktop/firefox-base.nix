@@ -28,10 +28,10 @@ in {
           id = "betterttv";
           default_area = "menupanel";
         };
-        "{4f391a9e-8717-4ba6-a5b1-488a34931fcb}" = {
-          id = "bonjourr-startpage";
-          default_area = "menupanel";
-        };
+        # "{4f391a9e-8717-4ba6-a5b1-488a34931fcb}" = {
+        #   id = "bonjourr-startpage";
+        #   default_area = "menupanel";
+        # };
         "addon@darkreader.org" = {
           id = "darkreader";
           default_area = "navbar";
@@ -80,10 +80,10 @@ in {
           id = "sponsorblock";
           default_area = "menupanel";
         };
-        "treestyletab@piro.sakura.ne.jp" = {
-          id = "tree-style-tab";
-          default_area = "menupanel";
-        };
+        # "treestyletab@piro.sakura.ne.jp" = {
+        #   id = "tree-style-tab";
+        #   default_area = "menupanel";
+        # };
         "{d07ccf11-c0cd-4938-a265-2a4d6ad01189}" = {
           id = "view-page-archive";
           default_area = "menupanel";

@@ -181,7 +181,7 @@ in {
                     inherit (app) key desc;
                     cmd = app.script;
                   })
-                  lib.filter (a: a.enable) (lib.attrValues config.local.hyprland.apps);
+                  (lib.filter (a: a.enable) (lib.attrValues config.local.hyprland.apps));
               }
               {
                 key = "h";
