@@ -24,24 +24,21 @@ glide.keymaps.set(
     "commandline_focus_back",
 );
 
-// scrolling, reload, tabs
-dual("d", "scroll_half_page_down", "mode_change op-pending --operator=d");
-dual("u", "scroll_half_page_up", "undo");
-dual("r", "reload", "r");
-dual("x", "tab_close", "motion x");
-dual("X", "tab_reopen", "motion X");
+// scrolling, tabs
 glide.keymaps.set("normal", "t", "tab_new");
 glide.keymaps.set("normal", "J", "tab_prev");
 glide.keymaps.set("normal", "K", "tab_next");
 glide.keymaps.set("normal", "gT", "tab_prev");
 glide.keymaps.set("normal", "gt", "tab_next");
+glide.keymaps.set("normal", "<leader>x", "tab_close");
+glide.keymaps.set("normal", "<leader>X", "tab_reopen");
 
 // history
 glide.keymaps.set("normal", "H", "back");
 glide.keymaps.set("normal", "L", "forward");
 
 // URL bar and tab search
-dual("o", () => glide.keys.send("<C-l>", { skip_mappings: true }), "motion o");
+glide.keymaps.set("normal", "<leader>o", () => glide.keys.send("<C-l>", { skip_mappings: true }), { description: "Select the URL bar" });
 glide.keymaps.set("normal", "T", "commandline_show tab ");
 
 // find
