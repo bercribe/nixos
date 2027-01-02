@@ -103,6 +103,7 @@ in {
       action = "saveToDisk";
       ask = false;
     };
+    PasswordManagerEnabled = false;
   };
   profiles.mawz = {
     isDefault = true;
@@ -113,6 +114,7 @@ in {
       "browser.startup.page" = 3; # restore previous session
       "browser.toolbars.bookmarks.visibility" = "never";
       "browser.uiCustomization.horizontalTabstrip" = ["tabbrowser-tabs"];
+      "browser.urlbar.suggest.quicksuggest.sponsored" = false;
       "general.autoScroll" = true;
       "sidebar.main.tools" = "syncedtabs,history,bookmarks";
       "sidebar.new-sidebar.has-used" = true;
